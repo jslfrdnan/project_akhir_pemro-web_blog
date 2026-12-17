@@ -20,7 +20,7 @@ if (!$article) {
     http_response_code(404);
     $page_title = 'Artikel tidak ditemukan';
     require __DIR__ . '/includes/header.php';
-    echo '<div class="container"><p class="empty">Artikel tidak ditemukan.</p></div>';
+    echo '<div class="container"><div class="empty-state"><span class="empty-icon">' . icon('file') . '</span><p>Artikel tidak ditemukan.</p></div></div>';
     require __DIR__ . '/includes/footer.php';
     exit;
 }
@@ -67,20 +67,23 @@ require __DIR__ . '/includes/header.php';
 
 <div class="container">
   <div class="breadcrumb">
-    <a href="<?= BASE_URL ?>/index.php">Home</a> &rsaquo;
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
     <a href="<?= BASE_URL ?>/category.php?slug=<?= e($article['kategori_slug']) ?>"><?= e($article['kategori']) ?></a>
+    <span class="sep">/</span>
+    <strong><?= e(excerpt_text($article['title'], 50)) ?></strong>
   </div>
 
   <div class="layout">
-    <main>
+    <div>
       <article class="article-detail">
         <?php if ($article['cover_image']): ?>
-          <img class="article-cover" src="<?= UPLOAD_URL . '/' . e($article['cover_image']) ?>" alt="">
+          <img class="article-cover" src="<?= UPLOAD_URL . '/' . e($article['cover_image']) ?>" alt="<?= e($article['title']) ?>">
         <?php else: ?>
           <div class="article-cover"></div>
         <?php endif; ?>
         <div class="article-inner">
-          <span class="chip"><?= e($article['kategori']) ?></span>
+          <a class="chip" href="<?= BASE_URL ?>/category.php?slug=<?= e($article['kategori_slug']) ?>"><?= e($article['kategori']) ?></a>
           <h1><?= e($article['title']) ?></h1>
 
           <div class="article-byline">
@@ -91,18 +94,20 @@ require __DIR__ . '/includes/header.php';
             </span>
             <div>
               <div class="who"><a href="<?= BASE_URL ?>/author.php?id=<?= (int)$article['author_id'] ?>"><?= e($article['penulis']) ?></a></div>
-              <div class="sub"><?= e($article['faculty'] ?: 'Civitas UNSRAT') ?> &bull; <?= e(tanggal_id($article['created_at'])) ?> &bull; <?= (int)$article['views'] ?> kali dibaca</div>
+              <div class="sub">
+                <?= e($article['faculty'] ?: 'Civitas UNSRAT') ?>
+                &bull; <?= e(tanggal_id($article['created_at'])) ?>
+                &bull; <?= icon('eye') ?> <?= (int)$article['views'] ?> kali dibaca
+              </div>
             </div>
           </div>
 
           <div class="article-content">
             <?php
-              // Konten disimpan sebagai teks dengan baris baru; tampilkan per paragraf (aman: di-escape).
               foreach (preg_split('/\n\s*\n/', trim($article['content'])) as $i => $para) {
                   $para = trim($para);
                   if ($para === '') continue;
                   $cls = ($i === 0) ? ' class="lead"' : '';
-                  // Paragraf yang diapit tanda kutip → tampilkan sebagai blockquote.
                   if (preg_match('/^".*"$/s', $para)) {
                       echo '<blockquote>' . e($para) . '</blockquote>';
                   } else {
@@ -114,14 +119,14 @@ require __DIR__ . '/includes/header.php';
 
           <div class="tag-row">
             <a class="chip" href="<?= BASE_URL ?>/category.php?slug=<?= e($article['kategori_slug']) ?>">#<?= e($article['kategori']) ?></a>
-            <span class="chip">#UNSRAT</span>
+            <span class="chip chip-gold">#UNSRAT</span>
           </div>
         </div>
       </article>
 
       <!-- Komentar -->
       <section class="comments" id="komentar">
-        <h2>Komentar <span class="comment-count"><?= count($comments) ?></span></h2>
+        <h2><?= icon('comment') ?> Komentar <span class="comment-count"><?= count($comments) ?></span></h2>
 
         <div class="form-card comment-form" style="margin-bottom:24px;">
           <?php if ($me): ?>
@@ -130,38 +135,43 @@ require __DIR__ . '/includes/header.php';
               <textarea name="content" placeholder="Tulis komentar Anda di sini..." required></textarea>
               <div class="comment-form-footer">
                 <span class="hint">Berkomentar sebagai <strong><?= e($me['name']) ?></strong></span>
-                <button class="btn btn-primary" type="submit">Kirim</button>
+                <button class="btn btn-primary" type="submit">Kirim Komentar</button>
               </div>
             </form>
           <?php else: ?>
-            <p class="hint">Silakan <a href="<?= BASE_URL ?>/login.php">login</a> untuk berkomentar.</p>
+            <p class="hint">Silakan <a href="<?= BASE_URL ?>/login.php"><strong>login</strong></a> untuk ikut berdiskusi dan berkomentar.</p>
           <?php endif; ?>
         </div>
 
         <?php if (!$comments): ?>
-          <p class="empty">Belum ada komentar. Jadilah yang pertama!</p>
+          <div class="empty-state">
+            <span class="empty-icon"><?= icon('comment') ?></span>
+            <p>Belum ada komentar. Jadilah yang pertama berkomentar!</p>
+          </div>
         <?php else: ?>
-          <?php foreach ($comments as $cm): ?>
-            <div class="comment">
-              <span class="avatar avatar-md">
-                <?php if ($cm['avatar']): ?>
-                  <img src="<?= UPLOAD_URL . '/' . e($cm['avatar']) ?>" alt="">
-                <?php else: ?><?= e(initials($cm['penulis'])) ?><?php endif; ?>
-              </span>
-              <div>
-                <span class="who"><?= e($cm['penulis']) ?></span>
-                <span class="when"><?= e(time_ago($cm['created_at'])) ?></span>
-                <p><?= nl2br(e($cm['content'])) ?></p>
+          <div class="comment-list">
+            <?php foreach ($comments as $cm): ?>
+              <div class="comment">
+                <span class="avatar avatar-md">
+                  <?php if ($cm['avatar']): ?>
+                    <img src="<?= UPLOAD_URL . '/' . e($cm['avatar']) ?>" alt="">
+                  <?php else: ?><?= e(initials($cm['penulis'])) ?><?php endif; ?>
+                </span>
+                <div>
+                  <span class="who"><?= e($cm['penulis']) ?></span>
+                  <span class="when"><?= e(time_ago($cm['created_at'])) ?></span>
+                  <p><?= nl2br(e($cm['content'])) ?></p>
+                </div>
               </div>
-            </div>
-          <?php endforeach; ?>
+            <?php endforeach; ?>
+          </div>
         <?php endif; ?>
       </section>
-    </main>
+    </div>
 
     <aside>
       <div class="widget">
-        <h3>Artikel Terkait</h3>
+        <h3><?= icon('book') ?> Artikel Terkait</h3>
         <?php if (!$related): ?>
           <p class="hint">Belum ada artikel terkait.</p>
         <?php else: ?>
@@ -180,10 +190,10 @@ require __DIR__ . '/includes/header.php';
       </div>
 
       <div class="widget widget-cta">
-        <h3>Jangan Lewatkan Update!</h3>
-        <p>Dapatkan berita akademik dan komunitas terbaru langsung di email Anda.</p>
-        <input type="email" placeholder="Email Anda">
-        <button type="button" class="btn btn-light btn-block">Berlangganan</button>
+        <h3><?= icon('mail') ?> Jangan Lewatkan Update!</h3>
+        <p>Dapatkan berita akademik dan artikel komunitas UNSRAT terbaru langsung di email Anda.</p>
+        <input type="email" placeholder="Masukkan alamat email Anda">
+        <button type="button" class="btn btn-accent btn-block">Berlangganan</button>
       </div>
     </aside>
   </div>

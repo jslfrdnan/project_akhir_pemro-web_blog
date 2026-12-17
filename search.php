@@ -20,19 +20,39 @@ $page_title = 'Pencarian - UNSRAT Community Blog';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <strong>Pencarian Artikel</strong>
+  </div>
+
   <div class="page-head">
-    <h1>Hasil Pencarian</h1>
+    <h1>Pencarian Artikel</h1>
     <?php if ($q !== ''): ?>
-      <p><?= count($articles) ?> artikel untuk &ldquo;<?= e($q) ?>&rdquo;.</p>
+      <p>Ditemukan <strong><?= count($articles) ?></strong> artikel untuk &ldquo;<strong><?= e($q) ?></strong>&rdquo;.</p>
     <?php else: ?>
-      <p>Masukkan kata kunci di kotak pencarian untuk mencari artikel.</p>
+      <p>Cari artikel berdasarkan judul atau isi tulisan civitas akademika UNSRAT.</p>
     <?php endif; ?>
   </div>
 
+  <!-- Inline Search Bar (ala app-dosen-unsrat) -->
+  <div class="fac-search-wrap">
+    <form class="fac-search-form" action="<?= BASE_URL ?>/search.php" method="get">
+      <span class="fac-search-icon"><?= icon('search') ?></span>
+      <input type="text" name="q" class="fac-search-input"
+             placeholder="Ketik kata kunci judul atau isi artikel..."
+             value="<?= e($q) ?>" autocomplete="off">
+      <button type="submit" class="fac-search-btn">Cari</button>
+    </form>
+  </div>
+
   <?php if ($q !== '' && !$articles): ?>
-    <p class="empty">Tidak ada artikel yang cocok.</p>
+    <div class="empty-state">
+      <span class="empty-icon"><?= icon('search') ?></span>
+      <p>Tidak ada artikel yang cocok untuk &ldquo;<?= e($q) ?>&rdquo;.</p>
+    </div>
   <?php elseif ($articles): ?>
-    <div class="card-grid" style="margin-bottom:50px;">
+    <div class="card-grid" style="margin-bottom:56px;">
       <?php foreach ($articles as $a) require __DIR__ . '/includes/article-card.php'; ?>
     </div>
   <?php endif; ?>

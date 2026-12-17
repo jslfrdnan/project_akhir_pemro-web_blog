@@ -15,11 +15,18 @@ $page_title = 'Tentang Portal - UNSRAT Community Blog';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
-  <div class="page-head">
-    <div class="breadcrumb"><a href="<?= BASE_URL ?>/index.php">Home</a> &rsaquo; Tentang</div>
-    <h1>Tentang Portal</h1>
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <strong>Tentang Portal</strong>
   </div>
-  <div class="prose" style="margin-bottom:50px;">
+
+  <div class="page-head">
+    <h1>Tentang Portal</h1>
+    <p>Mengenal misi, kontributor, dan tim pengembang UNSRAT Community Blog.</p>
+  </div>
+
+  <div class="prose" style="margin-bottom:44px;">
     <p>UNSRAT Community Blog adalah platform blog komunitas resmi untuk civitas akademika
        Universitas Sam Ratulangi Manado. Portal ini menjadi wadah pertukaran informasi,
        hasil penelitian, opini, dan pemikiran akademis lintas fakultas.</p>
@@ -38,9 +45,9 @@ require __DIR__ . '/includes/header.php';
        mengandung SARA, atau plagiarisme dapat dihapus oleh tim moderasi.</p>
   </div>
 
-  <section id="tim" style="margin-bottom:50px;">
-    <h2>Anggota Kelompok</h2>
-    <p style="color:var(--muted); margin-bottom:20px;">Pengembang dan pengelola portal blog komunitas UNSRAT.</p>
+  <section id="tim" style="margin-bottom:56px;">
+    <h2 class="section-title">Anggota Kelompok</h2>
+    <p style="color:var(--gray-500); margin-top:-14px; margin-bottom:24px;">Pengembang dan pengelola portal blog komunitas UNSRAT.</p>
     <div class="member-grid">
       <?php foreach ($members as $m): ?>
         <div class="member-card">

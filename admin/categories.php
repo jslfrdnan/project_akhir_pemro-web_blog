@@ -51,42 +51,53 @@ $page_title = 'Kategori - Admin';
 require __DIR__ . '/../includes/admin-header.php';
 ?>
 
-<div class="stat-grid" style="grid-template-columns:340px 1fr;">
+<div class="admin-cat-grid">
   <div class="panel">
     <div class="panel-head"><h2><?= $edit ? 'Edit Kategori' : 'Tambah Kategori' ?></h2></div>
-    <div style="padding:20px;">
+    <div style="padding:22px;">
       <form method="post" data-validate>
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="save">
         <?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
-        <div class="field"><label>Nama Kategori</label><input type="text" name="name" value="<?= e($edit['name'] ?? '') ?>" required></div>
-        <button class="btn btn-primary" type="submit"><?= $edit ? 'Simpan' : 'Tambah' ?></button>
-        <?php if ($edit): ?><a class="btn btn-outline" href="<?= BASE_URL ?>/admin/categories.php">Batal</a><?php endif; ?>
+        <div class="field">
+          <label>Nama Kategori</label>
+          <input type="text" name="name" value="<?= e($edit['name'] ?? '') ?>" placeholder="mis. Teknologi Informasi" required>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn <?= $edit ? 'btn-primary' : 'btn-add' ?>" type="submit">
+            <?= $edit ? icon('check') . ' Simpan' : icon('plus') . ' Tambah' ?>
+          </button>
+          <?php if ($edit): ?><a class="btn btn-outline" href="<?= BASE_URL ?>/admin/categories.php">Batal</a><?php endif; ?>
+        </div>
       </form>
     </div>
   </div>
 
   <div class="panel">
-    <div class="panel-head"><h2>Daftar Kategori</h2></div>
-    <table class="data">
-      <thead><tr><th>Nama</th><th>Slug</th><th>Artikel</th><th>Aksi</th></tr></thead>
-      <tbody>
-      <?php foreach ($cats as $c): ?>
-        <tr>
-          <td class="t-title"><?= e($c['name']) ?></td>
-          <td><?= e($c['slug']) ?></td>
-          <td><?= (int)$c['jml'] ?></td>
-          <td class="actions-cell">
-            <a class="icon-btn" title="Edit" href="<?= BASE_URL ?>/admin/categories.php?edit=<?= (int)$c['id'] ?>">&#9998;</a>
-            <form method="post" data-confirm="Hapus kategori ini? Artikel di dalamnya ikut terhapus." style="display:inline">
-              <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
-              <button class="icon-btn danger" title="Hapus" type="submit">&#128465;</button>
-            </form>
-          </td>
-        </tr>
-      <?php endforeach; ?>
-      </tbody>
-    </table>
+    <div class="panel-head">
+      <div><h2>Daftar Kategori</h2><p>Kategori topik artikel yang tersedia di portal.</p></div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Nama</th><th>Slug</th><th>Artikel</th><th>Aksi</th></tr></thead>
+        <tbody>
+        <?php foreach ($cats as $c): ?>
+          <tr>
+            <td class="t-title"><?= e($c['name']) ?></td>
+            <td><span class="chip"><?= e($c['slug']) ?></span></td>
+            <td><?= (int)$c['jml'] ?></td>
+            <td class="actions-cell">
+              <a class="btn-action btn-edit" title="Edit" href="<?= BASE_URL ?>/admin/categories.php?edit=<?= (int)$c['id'] ?>"><?= icon('edit') ?></a>
+              <form method="post" data-confirm="Hapus kategori ini? Artikel di dalamnya ikut terhapus." style="display:inline">
+                <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
+                <button class="btn-action btn-delete" title="Hapus" type="submit"><?= icon('trash') ?></button>
+              </form>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 

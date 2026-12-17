@@ -30,35 +30,40 @@ require __DIR__ . '/../includes/admin-header.php';
 ?>
 
 <div class="panel">
-  <div class="panel-head"><div><h2>Moderasi Komentar</h2><p>Setujui atau hapus komentar pengguna.</p></div></div>
+  <div class="panel-head"><div><h2>Moderasi Komentar</h2><p>Setujui atau hapus komentar pengguna pada artikel.</p></div></div>
   <?php if (!$comments): ?>
-    <p class="empty">Belum ada komentar.</p>
+    <div class="empty-state">
+      <span class="empty-icon"><?= icon('comment') ?></span>
+      <p>Belum ada komentar.</p>
+    </div>
   <?php else: ?>
-  <table class="data">
-    <thead><tr><th>Komentar</th><th>Penulis</th><th>Artikel</th><th>Status</th><th>Aksi</th></tr></thead>
-    <tbody>
-    <?php foreach ($comments as $c): ?>
-      <tr>
-        <td style="max-width:340px;"><?= e(excerpt_text($c['content'], 140)) ?><div class="t-sub"><?= e(time_ago($c['created_at'])) ?></div></td>
-        <td><?= e($c['penulis']) ?></td>
-        <td><a href="<?= BASE_URL ?>/article.php?slug=<?= e($c['slug']) ?>"><?= e(excerpt_text($c['artikel'], 40)) ?></a></td>
-        <td><span class="badge badge-<?= $c['status']==='approved'?'published':'pending' ?>"><?= e(ucfirst($c['status'])) ?></span></td>
-        <td class="actions-cell">
-          <?php if ($c['status'] === 'pending'): ?>
-            <form method="post" style="display:inline">
-              <?= csrf_field() ?><input type="hidden" name="action" value="approve"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
-              <button class="btn btn-primary btn-sm" type="submit">Approve</button>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Komentar</th><th>Penulis</th><th>Artikel</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>
+      <?php foreach ($comments as $c): ?>
+        <tr>
+          <td style="max-width:340px;"><?= e(excerpt_text($c['content'], 140)) ?><div class="t-sub"><?= e(time_ago($c['created_at'])) ?></div></td>
+          <td><?= e($c['penulis']) ?></td>
+          <td><a href="<?= BASE_URL ?>/article.php?slug=<?= e($c['slug']) ?>"><?= e(excerpt_text($c['artikel'], 40)) ?></a></td>
+          <td><span class="badge badge-<?= $c['status']==='approved'?'published':'pending' ?>"><?= e(ucfirst($c['status'])) ?></span></td>
+          <td class="actions-cell">
+            <?php if ($c['status'] === 'pending'): ?>
+              <form method="post" style="display:inline">
+                <?= csrf_field() ?><input type="hidden" name="action" value="approve"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
+                <button class="btn-action btn-approve" type="submit"><?= icon('check') ?> Approve</button>
+              </form>
+            <?php endif; ?>
+            <form method="post" data-confirm="Hapus komentar ini?" style="display:inline">
+              <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
+              <button class="btn-action btn-delete" title="Hapus" type="submit"><?= icon('trash') ?></button>
             </form>
-          <?php endif; ?>
-          <form method="post" data-confirm="Hapus komentar ini?" style="display:inline">
-            <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
-            <button class="icon-btn danger" title="Hapus" type="submit">&#128465;</button>
-          </form>
-        </td>
-      </tr>
-    <?php endforeach; ?>
-    </tbody>
-  </table>
+          </td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
   <?php endif; ?>
 </div>
 

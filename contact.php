@@ -6,19 +6,32 @@ $page_title = 'Kontak - UNSRAT Community Blog';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
-  <div class="page-head">
-    <div class="breadcrumb"><a href="<?= BASE_URL ?>/index.php">Home</a> &rsaquo; Kontak</div>
-    <h1>Kontak</h1>
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <strong>Kontak</strong>
   </div>
-  <div class="prose" style="margin-bottom:50px;">
+
+  <div class="page-head">
+    <h1>Kontak Redaksi</h1>
     <p>Punya pertanyaan, saran, atau ingin berkolaborasi? Hubungi tim redaksi melalui kanal berikut.</p>
-    <h2>Alamat</h2>
-    <p>Universitas Sam Ratulangi, Jl. Kampus Unsrat, Bahu, Kec. Malalayang, Kota Manado,
-       Sulawesi Utara 95115.</p>
-    <h2>Email</h2>
-    <p>redaksi@unsrat.ac.id</p>
-    <h2>Jam Operasional</h2>
-    <p>Senin &ndash; Jumat, 08.00 &ndash; 16.00 WITA.</p>
+  </div>
+
+  <div style="margin-bottom:56px;">
+    <table class="info-table">
+      <tr>
+        <th><?= icon('map-pin') ?> Alamat</th>
+        <td>Universitas Sam Ratulangi, Jl. Kampus Unsrat, Bahu, Kec. Malalayang, Kota Manado, Sulawesi Utara 95115.</td>
+      </tr>
+      <tr>
+        <th><?= icon('mail') ?> Email Redaksi</th>
+        <td><a href="mailto:redaksi@unsrat.ac.id">redaksi@unsrat.ac.id</a></td>
+      </tr>
+      <tr>
+        <th><?= icon('clock') ?> Jam Operasional</th>
+        <td>Senin &ndash; Jumat, 08.00 &ndash; 16.00 WITA.</td>
+      </tr>
+    </table>
   </div>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

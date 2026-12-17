@@ -45,8 +45,13 @@ require __DIR__ . '/includes/header.php';
 <div class="container">
   <div class="auth-wrap">
     <div class="form-card">
-      <h1>Daftar Akun</h1>
-      <p class="sub">Untuk dosen & mahasiswa Universitas Sam Ratulangi.</p>
+      <div class="auth-brand">
+        <div class="auth-badge">
+          <img src="<?= BASE_URL ?>/assets/img/logo-unsrat.png" alt="Logo UNSRAT">
+        </div>
+        <h1>Daftar Akun</h1>
+        <p class="sub">Untuk dosen &amp; mahasiswa Universitas Sam Ratulangi.</p>
+      </div>
 
       <?php if ($errors): ?>
         <div class="flash flash-error"><?= e(implode(' ', $errors)) ?></div>
@@ -56,11 +61,11 @@ require __DIR__ . '/includes/header.php';
         <?= csrf_field() ?>
         <div class="field">
           <label>Nama Lengkap</label>
-          <input type="text" name="name" value="<?= e($old['name']) ?>" required>
+          <input type="text" name="name" value="<?= e($old['name']) ?>" placeholder="Nama lengkap Anda" required>
         </div>
         <div class="field">
           <label>Email</label>
-          <input type="email" name="email" value="<?= e($old['email']) ?>" required>
+          <input type="email" name="email" value="<?= e($old['email']) ?>" placeholder="nama@unsrat.ac.id" required>
         </div>
         <div class="field">
           <label>Peran</label>
@@ -70,16 +75,16 @@ require __DIR__ . '/includes/header.php';
           </select>
         </div>
         <div class="field">
-          <label>Fakultas <span style="color:var(--muted-light)">(opsional)</span></label>
+          <label>Fakultas <span style="color:var(--gray-400);font-weight:400">(opsional)</span></label>
           <input type="text" name="faculty" value="<?= e($old['faculty']) ?>" placeholder="mis. Fakultas Teknik">
         </div>
         <div class="field">
           <label>Password</label>
-          <input type="password" name="password" required>
+          <input type="password" name="password" placeholder="Minimal 6 karakter" required>
         </div>
-        <button class="btn btn-primary btn-block" type="submit">Daftar</button>
+        <button class="btn btn-primary btn-block" type="submit">Daftar Sekarang</button>
       </form>
-      <p class="muted-link">Sudah punya akun? <a href="<?= BASE_URL ?>/login.php">Login</a></p>
+      <p class="muted-link">Sudah punya akun? <a href="<?= BASE_URL ?>/login.php"><strong>Login</strong></a></p>
     </div>
   </div>
 </div>

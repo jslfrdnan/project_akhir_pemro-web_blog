@@ -82,50 +82,67 @@ $page_title = ($editing ? 'Edit' : 'Tulis') . ' Artikel - UNSRAT Community Blog'
 require __DIR__ . '/../includes/header.php';
 ?>
 <div class="container">
-  <div class="page-head"><h1><?= $editing ? 'Edit Artikel' : 'Tulis Artikel Baru' ?></h1></div>
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <a href="<?= BASE_URL ?>/user/articles.php">Artikel Saya</a>
+    <span class="sep">/</span>
+    <strong><?= $editing ? 'Edit Artikel' : 'Tulis Artikel Baru' ?></strong>
+  </div>
+
+  <div class="page-head">
+    <h1><?= $editing ? 'Edit Artikel' : 'Tulis Artikel Baru' ?></h1>
+    <p>Bagikan gagasan, riset, atau opini akademik Anda kepada civitas akademika UNSRAT.</p>
+  </div>
 
   <?php if ($errors): ?><div class="flash flash-error"><?= e(implode(' ', $errors)) ?></div><?php endif; ?>
 
-  <div class="form-card">
+  <div class="form-card" style="margin-bottom:56px;">
     <form method="post" enctype="multipart/form-data" data-validate>
       <?= csrf_field() ?>
       <div class="field">
-        <label>Judul</label>
-        <input type="text" name="title" value="<?= e($article['title']) ?>" required>
+        <label>Judul Artikel</label>
+        <input type="text" name="title" value="<?= e($article['title']) ?>" placeholder="Masukkan judul artikel yang menarik" required>
       </div>
       <div class="field">
         <label>Kategori</label>
         <select name="category_id" required>
-          <option value="">— Pilih kategori —</option>
+          <option value="">&mdash; Pilih kategori &mdash;</option>
           <?php foreach ($categories as $c): ?>
             <option value="<?= (int)$c['id'] ?>" <?= ((int)$article['category_id']===(int)$c['id'])?'selected':'' ?>><?= e($c['name']) ?></option>
           <?php endforeach; ?>
         </select>
       </div>
       <div class="field">
-        <label>Ringkasan <span style="color:var(--muted-light)">(opsional)</span></label>
-        <input type="text" name="excerpt" value="<?= e($article['excerpt']) ?>" placeholder="Ringkasan singkat untuk daftar artikel">
+        <label>Ringkasan <span style="color:var(--gray-400);font-weight:400">(opsional)</span></label>
+        <input type="text" name="excerpt" value="<?= e($article['excerpt']) ?>" placeholder="Ringkasan singkat untuk ditampilkan pada daftar artikel">
       </div>
       <div class="field">
         <label>Konten</label>
-        <textarea name="content" rows="12" required><?= e($article['content']) ?></textarea>
+        <textarea name="content" rows="12" placeholder="Tulis isi artikel Anda di sini..." required><?= e($article['content']) ?></textarea>
       </div>
       <div class="field">
-        <label>Cover (JPG/PNG/WEBP, maks 2 MB)</label>
-        <input type="file" name="cover" accept="image/*">
+        <label>Cover Artikel <span style="color:var(--gray-400);font-weight:400">(JPG/PNG/WEBP, maks 2 MB)</span></label>
+        <div class="file-drop-area">
+          <span class="file-drop-icon"><?= icon('upload') ?></span>
+          <span class="file-message">Klik atau tarik gambar cover ke sini</span>
+          <input type="file" name="cover" accept="image/*">
+        </div>
         <?php if ($article['cover_image']): ?>
-          <p class="hint" style="margin-top:8px">Cover saat ini: <?= e($article['cover_image']) ?></p>
+          <p class="hint" style="margin-top:8px">Cover saat ini: <strong><?= e($article['cover_image']) ?></strong></p>
         <?php endif; ?>
       </div>
       <div class="field">
-        <label>Status</label>
+        <label>Status Publikasi</label>
         <select name="status">
-          <option value="published" <?= $article['status']==='published'?'selected':'' ?>>Published</option>
-          <option value="draft" <?= $article['status']==='draft'?'selected':'' ?>>Draft</option>
+          <option value="published" <?= $article['status']==='published'?'selected':'' ?>>Published (Terbitkan)</option>
+          <option value="draft" <?= $article['status']==='draft'?'selected':'' ?>>Draft (Simpan sebagai konsep)</option>
         </select>
       </div>
-      <button class="btn btn-primary" type="submit"><?= $editing ? 'Simpan Perubahan' : 'Terbitkan' ?></button>
-      <a class="btn btn-outline" href="<?= BASE_URL ?>/user/articles.php">Batal</a>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit"><?= icon('check') ?> <?= $editing ? 'Simpan Perubahan' : 'Terbitkan Artikel' ?></button>
+        <a class="btn btn-outline" href="<?= BASE_URL ?>/user/articles.php">Batal</a>
+      </div>
     </form>
   </div>
 </div>

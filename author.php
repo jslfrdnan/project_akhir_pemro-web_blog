@@ -14,7 +14,7 @@ if (!$author) {
     http_response_code(404);
     $page_title = 'Pengguna tidak ditemukan';
     require __DIR__ . '/includes/header.php';
-    echo '<div class="container"><p class="empty">Pengguna tidak ditemukan.</p></div>';
+    echo '<div class="container"><div class="empty-state"><span class="empty-icon">' . icon('user') . '</span><p>Pengguna tidak ditemukan.</p></div></div>';
     require __DIR__ . '/includes/footer.php';
     exit;
 }
@@ -29,61 +29,95 @@ $astmt = $pdo->prepare(
 $astmt->execute([$id]);
 $articles = $astmt->fetchAll();
 
-$role_label = ['admin' => 'Admin', 'dosen' => 'Dosen', 'mahasiswa' => 'Mahasiswa'][$author['role']] ?? '';
+$role_label = ['admin' => 'Administrator', 'dosen' => 'Dosen', 'mahasiswa' => 'Mahasiswa'][$author['role']] ?? 'Civitas Akademika';
 
 $page_title = $author['name'] . ' - UNSRAT Community Blog';
 require __DIR__ . '/includes/header.php';
 ?>
-<div class="container">
-  <div class="profile-card">
-    <div class="profile-banner"></div>
-    <div class="profile-head">
-      <span class="avatar avatar-lg">
-        <?php if ($author['avatar']): ?><img src="<?= UPLOAD_URL . '/' . e($author['avatar']) ?>" alt=""><?php else: ?><?= e(initials($author['name'])) ?><?php endif; ?>
-      </span>
-      <div class="info">
-        <h1><?= e($author['name']) ?></h1>
-        <span class="chip"><?= e($role_label) ?></span>
-        <div class="fac"><?= e($author['faculty'] ?: 'Universitas Sam Ratulangi') ?></div>
+
+<!-- Full-bleed Profile Header (ala app-dosen-unsrat) -->
+<div class="profile-header">
+  <div class="profile-header-inner">
+    <div class="profile-avatar">
+      <?php if ($author['avatar']): ?>
+        <img src="<?= UPLOAD_URL . '/' . e($author['avatar']) ?>" alt="<?= e($author['name']) ?>">
+      <?php else: ?>
+        <?= e(initials($author['name'])) ?>
+      <?php endif; ?>
+    </div>
+    <div class="profile-info">
+      <h1><?= e($author['name']) ?></h1>
+      <div class="position"><?= e($role_label) ?></div>
+      <div class="dept-faculty"><?= e($author['faculty'] ?: 'Universitas Sam Ratulangi') ?></div>
+      <div class="profile-meta">
+        <span class="meta-item"><?= icon('file') ?> <?= count($articles) ?> Artikel Terbit</span>
+        <span class="meta-item"><?= icon('calendar') ?> Bergabung <?= e(tanggal_id($author['created_at'])) ?></span>
       </div>
     </div>
-    <div class="profile-bio">
-      <h4>Bio Singkat</h4>
-      <p><?= e($author['bio'] ?: 'Belum ada bio.') ?></p>
-    </div>
   </div>
+</div>
 
+<!-- Sticky Tabs Bar -->
+<div class="tabs-container">
   <div class="tabs">
-    <a href="<?= BASE_URL ?>/author.php?id=<?= $id ?>&tab=artikel" class="<?= $tab==='artikel'?'active':'' ?>">Artikel (<?= count($articles) ?>)</a>
-    <a href="<?= BASE_URL ?>/author.php?id=<?= $id ?>&tab=tentang" class="<?= $tab==='tentang'?'active':'' ?>">Tentang</a>
+    <a href="<?= BASE_URL ?>/author.php?id=<?= $id ?>&tab=artikel" class="<?= $tab === 'artikel' ? 'active' : '' ?>">
+      <?= icon('file') ?> Artikel (<?= count($articles) ?>)
+    </a>
+    <a href="<?= BASE_URL ?>/author.php?id=<?= $id ?>&tab=tentang" class="<?= $tab === 'tentang' ? 'active' : '' ?>">
+      <?= icon('user') ?> Biodata &amp; Tentang
+    </a>
   </div>
+</div>
 
+<div class="tab-content">
   <?php if ($tab === 'tentang'): ?>
-    <div class="prose" style="margin-bottom:50px;">
-      <h2>Tentang <?= e($author['name']) ?></h2>
-      <p><?= nl2br(e($author['bio'] ?: 'Belum ada informasi.')) ?></p>
-      <p><strong>Peran:</strong> <?= e($role_label) ?></p>
-      <p><strong>Fakultas:</strong> <?= e($author['faculty'] ?: '-') ?></p>
-      <p><strong>Bergabung:</strong> <?= e(tanggal_id($author['created_at'])) ?></p>
-    </div>
+    <h2 class="section-title">Biodata Penulis</h2>
+    <table class="info-table">
+      <tr>
+        <th>Nama Lengkap</th>
+        <td><?= e($author['name']) ?></td>
+      </tr>
+      <tr>
+        <th>Peran Akademik</th>
+        <td><span class="chip"><?= e($role_label) ?></span></td>
+      </tr>
+      <tr>
+        <th>Fakultas</th>
+        <td><?= e($author['faculty'] ?: '-') ?></td>
+      </tr>
+      <tr>
+        <th>Bergabung Sejak</th>
+        <td><?= e(tanggal_id($author['created_at'])) ?></td>
+      </tr>
+      <tr>
+        <th>Bio Singkat</th>
+        <td><?= nl2br(e($author['bio'] ?: 'Belum ada bio yang ditambahkan.')) ?></td>
+      </tr>
+    </table>
   <?php else: ?>
+    <h2 class="section-title">Artikel oleh <?= e($author['name']) ?></h2>
     <?php if (!$articles): ?>
-      <p class="empty">Belum ada artikel yang dipublikasikan.</p>
+      <div class="empty-state">
+        <span class="empty-icon"><?= icon('file') ?></span>
+        <p>Belum ada artikel yang dipublikasikan.</p>
+      </div>
     <?php else: ?>
-      <div class="card-grid" style="margin-bottom:50px;">
+      <div class="card-grid">
         <?php foreach ($articles as $a): ?>
           <article class="acard">
             <?php if ($a['cover_image']): ?>
-              <img class="acard-cover" src="<?= UPLOAD_URL . '/' . e($a['cover_image']) ?>" alt="">
-            <?php else: ?><div class="acard-cover"></div><?php endif; ?>
+              <img class="acard-cover" src="<?= UPLOAD_URL . '/' . e($a['cover_image']) ?>" alt="<?= e($a['title']) ?>">
+            <?php else: ?>
+              <div class="acard-cover"></div>
+            <?php endif; ?>
             <div class="acard-body">
               <div><span class="chip"><?= e($a['kategori']) ?></span></div>
               <h3 class="acard-title"><a href="<?= BASE_URL ?>/article.php?slug=<?= e($a['slug']) ?>"><?= e($a['title']) ?></a></h3>
               <p class="acard-excerpt"><?= e(excerpt_text($a['excerpt'] ?: $a['content'], 100)) ?></p>
               <div class="acard-meta">
-                <span><?= e(tanggal_id($a['created_at'])) ?></span>
-                <span>&#128065; <?= (int)$a['views'] ?></span>
-                <span>&#128172; <?= (int)$a['jml_komentar'] ?></span>
+                <span><?= icon('calendar') ?> <?= e(tanggal_id($a['created_at'])) ?></span>
+                <span><?= icon('eye') ?> <?= (int)$a['views'] ?></span>
+                <span><?= icon('comment') ?> <?= (int)$a['jml_komentar'] ?></span>
               </div>
             </div>
           </article>
@@ -92,4 +126,5 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
   <?php endif; ?>
 </div>
+
 <?php require __DIR__ . '/includes/footer.php'; ?>

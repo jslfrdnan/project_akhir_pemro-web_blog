@@ -30,8 +30,13 @@ require __DIR__ . '/includes/header.php';
 <div class="container">
   <div class="auth-wrap">
     <div class="form-card">
-      <h1>Masuk</h1>
-      <p class="sub">Login untuk posting artikel & berkomentar.</p>
+      <div class="auth-brand">
+        <div class="auth-badge">
+          <img src="<?= BASE_URL ?>/assets/img/logo-unsrat.png" alt="Logo UNSRAT">
+        </div>
+        <h1>Masuk ke Portal</h1>
+        <p class="sub">Login untuk menulis artikel &amp; ikut berdiskusi.</p>
+      </div>
 
       <?php if ($error): ?><div class="flash flash-error"><?= e($error) ?></div><?php endif; ?>
 
@@ -39,15 +44,15 @@ require __DIR__ . '/includes/header.php';
         <?= csrf_field() ?>
         <div class="field">
           <label>Email</label>
-          <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required>
+          <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" placeholder="nama@unsrat.ac.id" required>
         </div>
         <div class="field">
           <label>Password</label>
-          <input type="password" name="password" required>
+          <input type="password" name="password" placeholder="Masukkan password" required>
         </div>
-        <button class="btn btn-primary btn-block" type="submit">Login</button>
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
       </form>
-      <p class="muted-link">Belum punya akun? <a href="<?= BASE_URL ?>/register.php">Daftar di sini</a></p>
+      <p class="muted-link">Belum punya akun? <a href="<?= BASE_URL ?>/register.php"><strong>Daftar di sini</strong></a></p>
     </div>
   </div>
 </div>

@@ -33,33 +33,41 @@ $page_title = 'Arsip - UNSRAT Community Blog';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
-  <div class="page-head">
-    <div class="breadcrumb"><a href="<?= BASE_URL ?>/index.php">Home</a> &rsaquo; Arsip</div>
-    <h1><?= e($heading) ?></h1>
-    <p><?= count($articles) ?> artikel.</p>
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <strong>Arsip</strong>
   </div>
 
-  <div class="layout">
-    <main>
+  <div class="page-head">
+    <h1><?= e($heading) ?></h1>
+    <p><?= count($articles) ?> artikel dipublikasikan.</p>
+  </div>
+
+  <div class="layout" style="padding-top:0;">
+    <div>
       <?php if (!$articles): ?>
-        <p class="empty">Tidak ada artikel untuk periode ini.</p>
+        <div class="empty-state">
+          <span class="empty-icon"><?= icon('archive') ?></span>
+          <p>Tidak ada artikel untuk periode ini.</p>
+        </div>
       <?php else: ?>
         <div class="card-grid">
           <?php foreach ($articles as $a) require __DIR__ . '/includes/article-card.php'; ?>
         </div>
       <?php endif; ?>
-    </main>
+    </div>
     <aside>
       <div class="widget">
-        <h3>Arsip Bulanan</h3>
+        <h3><?= icon('archive') ?> Arsip Bulanan</h3>
         <?php foreach ($months as $m): ?>
           <a class="archive-row" href="<?= BASE_URL ?>/archive.php?year=<?= (int)$m['th'] ?>&month=<?= (int)$m['bl'] ?>">
             <span><?= $bulan_id[(int)$m['bl']] ?> <?= (int)$m['th'] ?></span>
-            <span class="count">(<?= (int)$m['jml'] ?>)</span>
+            <span class="count"><?= (int)$m['jml'] ?></span>
           </a>
         <?php endforeach; ?>
         <?php if ($year && $month): ?>
-          <a class="btn btn-outline btn-sm btn-block" style="margin-top:12px" href="<?= BASE_URL ?>/archive.php">Lihat Semua</a>
+          <a class="btn btn-outline btn-sm btn-block" style="margin-top:14px" href="<?= BASE_URL ?>/archive.php">Tampilkan Semua</a>
         <?php endif; ?>
       </div>
     </aside>

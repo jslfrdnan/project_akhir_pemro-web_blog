@@ -12,7 +12,7 @@ if (!$category) {
     http_response_code(404);
     $page_title = 'Kategori tidak ditemukan';
     require __DIR__ . '/includes/header.php';
-    echo '<div class="container"><p class="empty">Kategori tidak ditemukan.</p></div>';
+    echo '<div class="container"><div class="empty-state"><span class="empty-icon">' . icon('tag') . '</span><p>Kategori tidak ditemukan.</p></div></div>';
     require __DIR__ . '/includes/footer.php';
     exit;
 }
@@ -29,16 +29,24 @@ $page_title = 'Kategori: ' . $category['name'] . ' - UNSRAT Community Blog';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <strong><?= e($category['name']) ?></strong>
+  </div>
+
   <div class="page-head">
-    <div class="breadcrumb"><a href="<?= BASE_URL ?>/index.php">Home</a> &rsaquo; Kategori</div>
-    <h1>Kategori: <?= e($category['name']) ?></h1>
-    <p><?= count($articles) ?> artikel ditemukan.</p>
+    <h1><?= e($category['name']) ?></h1>
+    <p><?= count($articles) ?> artikel terbit dalam kategori ini.</p>
   </div>
 
   <?php if (!$articles): ?>
-    <p class="empty">Belum ada artikel di kategori ini.</p>
+    <div class="empty-state">
+      <span class="empty-icon"><?= icon('file') ?></span>
+      <p>Belum ada artikel di kategori ini.</p>
+    </div>
   <?php else: ?>
-    <div class="card-grid" style="margin-bottom:50px;">
+    <div class="card-grid" style="margin-bottom:56px;">
       <?php foreach ($articles as $a) require __DIR__ . '/includes/article-card.php'; ?>
     </div>
   <?php endif; ?>

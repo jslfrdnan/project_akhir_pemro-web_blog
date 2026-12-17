@@ -3,7 +3,7 @@
 ?>
 <article class="acard">
   <?php if (!empty($a['cover_image'])): ?>
-    <img class="acard-cover" src="<?= UPLOAD_URL . '/' . e($a['cover_image']) ?>" alt="">
+    <img class="acard-cover" src="<?= UPLOAD_URL . '/' . e($a['cover_image']) ?>" alt="<?= e($a['title']) ?>">
   <?php else: ?>
     <div class="acard-cover"></div>
   <?php endif; ?>
@@ -14,8 +14,8 @@
     </h3>
     <p class="acard-excerpt"><?= e(excerpt_text($a['excerpt'] ?: $a['content'], 110)) ?></p>
     <div class="acard-meta">
-      <span><?= e(time_ago($a['created_at'])) ?></span>
-      <span>&#128065; <?= (int)$a['views'] ?></span>
+      <span><?= icon('clock') ?> <?= e(time_ago($a['created_at'])) ?></span>
+      <span><?= icon('eye') ?> <?= (int)($a['views'] ?? 0) ?></span>
     </div>
   </div>
 </article>

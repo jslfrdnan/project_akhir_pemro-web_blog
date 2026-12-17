@@ -53,15 +53,24 @@ $page_title = 'Pengaturan Profil - UNSRAT Community Blog';
 require __DIR__ . '/../includes/header.php';
 ?>
 <div class="container">
-  <div class="page-head"><h1>Pengaturan Profil</h1><p>Perbarui data publik yang tampil di halaman profilmu.</p></div>
+  <div class="breadcrumb">
+    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <span class="sep">/</span>
+    <strong>Pengaturan Profil</strong>
+  </div>
+
+  <div class="page-head">
+    <h1>Pengaturan Profil</h1>
+    <p>Perbarui data publik yang tampil di halaman profil penulis Anda.</p>
+  </div>
 
   <?php if ($errors): ?><div class="flash flash-error"><?= e(implode(' ', $errors)) ?></div><?php endif; ?>
 
-  <div class="form-card">
+  <div class="form-card" style="margin-bottom:56px;">
     <form method="post" enctype="multipart/form-data" data-validate>
       <?= csrf_field() ?>
       <div class="field">
-        <label>Nama</label>
+        <label>Nama Lengkap</label>
         <input type="text" name="name" value="<?= e($me['name']) ?>" required>
       </div>
       <div class="field">
@@ -73,19 +82,26 @@ require __DIR__ . '/../includes/header.php';
         <input type="text" name="faculty" value="<?= e($me['faculty']) ?>" placeholder="mis. Fakultas Teknik">
       </div>
       <div class="field">
-        <label>Bio</label>
-        <textarea name="bio" rows="4"><?= e($me['bio']) ?></textarea>
+        <label>Bio Singkat</label>
+        <textarea name="bio" rows="4" placeholder="Ceritakan bidang minat atau latar belakang akademik Anda..."><?= e($me['bio']) ?></textarea>
       </div>
       <div class="field">
-        <label>Foto Profil (JPG/PNG/WEBP, maks 2 MB)</label>
-        <input type="file" name="avatar" accept="image/*">
-        <?php if ($me['avatar']): ?><p class="hint" style="margin-top:8px">Foto saat ini: <?= e($me['avatar']) ?></p><?php endif; ?>
+        <label>Foto Profil <span style="color:var(--gray-400);font-weight:400">(JPG/PNG/WEBP, maks 2 MB)</span></label>
+        <div class="file-drop-area">
+          <span class="file-drop-icon"><?= icon('upload') ?></span>
+          <span class="file-message">Klik atau tarik foto profil baru ke sini</span>
+          <input type="file" name="avatar" accept="image/*">
+        </div>
+        <?php if ($me['avatar']): ?><p class="hint" style="margin-top:8px">Foto saat ini: <strong><?= e($me['avatar']) ?></strong></p><?php endif; ?>
       </div>
       <div class="field">
-        <label>Password Baru <span style="color:var(--muted-light)">(kosongkan bila tidak diubah)</span></label>
-        <input type="password" name="password">
+        <label>Password Baru <span style="color:var(--gray-400);font-weight:400">(kosongkan bila tidak diubah)</span></label>
+        <input type="password" name="password" placeholder="Minimal 6 karakter">
       </div>
-      <button class="btn btn-primary" type="submit">Simpan</button>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit"><?= icon('check') ?> Simpan Profil</button>
+        <a class="btn btn-outline" href="<?= BASE_URL ?>/author.php?id=<?= (int)$me['id'] ?>">Lihat Profil Publik</a>
+      </div>
     </form>
   </div>
 </div>

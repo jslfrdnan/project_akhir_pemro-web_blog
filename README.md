@@ -17,16 +17,17 @@ Dibangun dengan **HTML, CSS, JS, PHP, MySQL murni — tanpa framework/library ap
 ## Cara Menjalankan (XAMPP)
 
 1. Start **Apache** + **MySQL** dari XAMPP Control Panel.
-2. Hubungkan folder ke `htdocs` (CMD sebagai Administrator):
+2. Hubungkan folder ke `htdocs` (CMD):
    ```
-   mklink /J C:\xampp\htdocs\project_akhir "D:\Tugas Semester 4\Pemrograman Web\project_akhir"
+   mklink /J C:\xampp\htdocs\project_akhir "C:\Users\Lenovo\Workspace\Tugas Semester 4\Pemrograman Web\project_akhir"
    ```
-3. Impor database: buka `http://localhost/phpmyadmin` → tab **Import** → pilih `sql/schema.sql`.
+3. Impor database: buka `http://localhost:8080/phpmyadmin` (atau `http://localhost/phpmyadmin` jika Apache di port 80) → buat database `blog_unsrat` → tab **Import** → pilih `sql/blog_unsrat.sql`.
    Atau lewat CLI:
    ```
-   C:\xampp\mysql\bin\mysql.exe -u root < sql\schema.sql
+   C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE IF NOT EXISTS blog_unsrat;"
+   C:\xampp\mysql\bin\mysql.exe -u root blog_unsrat < sql\blog_unsrat.sql
    ```
-4. Buka aplikasi: `http://localhost/project_akhir`
+4. Buka aplikasi: `http://localhost:8080/project_akhir` (atau `http://localhost/project_akhir` bila Apache berjalan di port 80).
 
 ## Struktur
 
